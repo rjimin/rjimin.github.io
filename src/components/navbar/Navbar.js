@@ -1,88 +1,87 @@
-import React, { useState, useEffect, useRef } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSun, faMoon, faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
-import "./Navbar.scss";
+import { useEffect, useRef, useState } from 'react';
+import { LuDownload, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
+import { profile, sections } from '../../data';
+import './Navbar.scss';
 
-function Navbar({ darkMode, setDarkMode }) {
-  const [activeSection, setActiveSection] = useState("");
-  const [hoveredSection, setHoveredSection] = useState("");
-  const [isVisible, setIsVisible] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('about');
+  const header = useRef(null);
+  const trigger = useRef(null);
 
-  const lastScrollYRef = useRef(window.scrollY);
+  function toggleTheme() {
+    const root = document.documentElement;
+    const dark = getComputedStyle(root).colorScheme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('darkMode', String(dark));
+    } catch {
+      // Private browsing can disable persistent storage.
+    }
+  }
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-
-      setIsVisible(scrollY < lastScrollYRef.current);
-      lastScrollYRef.current = scrollY;
-
-      ["about", "skills", "education", "experience", "projects", "contact"].forEach((section) => {
-        const rect = document.getElementById(section)?.getBoundingClientRect();
-        if (rect && rect.top <= 150 && rect.bottom >= 150) {
-          setActiveSection(section);
-        }
-      });
+    const targets = sections.map(name => document.getElementById(name.toLowerCase()));
+    function highlight() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = targets.filter(el => el.getBoundingClientRect().top <= header.current.offsetHeight + 55);
+      setActive(atEnd ? 'contact' : current.pop()?.id || 'about');
+    }
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    return () => {
+      window.removeEventListener('scroll', highlight);
+      window.removeEventListener('resize', highlight);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) setMenuOpen(false);
+    if (!open) return;
+    function dismiss(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.current.focus();
+      } else if (event.type !== 'keydown' && !header.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
     };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("no-scroll", menuOpen);
-  }, [menuOpen]);
-
-  const scrollToSection = (e, sectionId) => {
-    e.preventDefault();
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    setTimeout(() => setActiveSection(sectionId), 100);
-    setMenuOpen(false);
-  };
+  }, [open]);
 
   return (
-    <>
-      {menuOpen && <div className="menu-overlay" onClick={() => setMenuOpen(false)}></div>}
-      <nav className={`navbar ${isVisible ? "visible" : "hidden"}`}>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
-          <FontAwesomeIcon icon={menuOpen ? faTimes : faBars} />
+    <header ref={header}>
+      <div className="wrap nav-row">
+        <a href="#about" className="brand" aria-label="Jimin Ryu home" onClick={() => setOpen(false)}>
+          <img width="40" height="30" alt="" src="/jr.svg" />
+        </a>
+        <button type="button" className="icon menu" ref={trigger} aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-controls="navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <LuX /> : <LuMenu />}
         </button>
-
-        <ul className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
-          {["about", "skills", "education", "experience", "projects", "contact"].map((section) => (
-            <li key={section}>
-              <a
-                href={`#${section}`}
-                className={`nav-item 
-                  ${activeSection === section ? "nav-item-active" : ""} 
-                  ${hoveredSection === section ? "nav-item-hover" : ""}`}
-                onClick={(e) => scrollToSection(e, section)}
-                onMouseEnter={() => setHoveredSection(section)}
-                onMouseLeave={() => setHoveredSection("")}
-              >
-                {section[0].toUpperCase() + section.slice(1)}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)}>
-          <FontAwesomeIcon icon={darkMode ? faSun : faMoon} />
-        </button>
-      </nav>
-    </>
+        <nav id="navigation" aria-label="Main" className={open ? 'open' : ''}>
+          {sections.map(name => {
+            const id = name.toLowerCase();
+            return (
+              <a key={id} href={'#' + id} aria-current={id === active ? 'location' : undefined}
+                onClick={() => setOpen(false)}>{name}</a>
+            );
+          })}
+        </nav>
+        <div className="utility">
+          <button type="button" className="icon theme" onClick={toggleTheme} aria-label="Toggle dark mode">
+            <LuMoon className="moon" /><LuSun className="sun" />
+          </button>
+          <a className="cv" href={profile.cv} download><LuDownload size={16} />Download CV</a>
+        </div>
+      </div>
+    </header>
   );
 }
-
-export default Navbar;

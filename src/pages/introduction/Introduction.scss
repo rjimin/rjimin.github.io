@@ -1,132 +1,88 @@
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
-
-/* Section Layout */
 #about {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  max-width: 700px;
-  margin-top: 25px;
-  text-align: left;
-
-  h1 {
-    text-align: left;
-    font-size: 3.5rem;
-    font-weight: bold;
-    margin-top: 0;
-    margin-bottom: 1rem;
-
-    .hello {
-      font-size: 1.5rem; /* Smaller font for Hello */
-      font-weight: 400; /* Lighter weight */
-      letter-spacing: 0.5px;
-    }
-
-    .name {
-      font-size: 4rem; /* Larger and bold for name */
-      font-weight: 700;
-      line-height: 1.2;
-    }
-  }
-
-  .intro-text {
-    font-size: 1.3rem;
-    line-height: 1.7;
-    margin-top: 0;
-    margin-bottom: 2rem;
-  }
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding: clamp(50px, 4.5vw, 73px) 0 clamp(52px, 4.7vw, 74px);
 }
-
-
-/* Existing Social Links Style */
-.social-links {
-  display: flex;
-  justify-content: flex-start; /* Align left */
-  gap: 15px;
-  margin-bottom: 30px;
-
-  .social-btn {
+.intro {
+  padding: 0 12px 0 0;
+  .eyebrow {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    font-size: 20px;
-    color: white;
-    transition: background-color 0.3s, transform 0.2s ease-in-out;
-
-    &:hover {
-      transform: scale(1.1);
-    }
-
-    &.github {
-      background-color: #24292e;
-
-      &:hover {
-        background-color: #171a1d;
-      }
-    }
-
-    &.linkedin {
-      background-color: #0077B5;
-
-      &:hover {
-        background-color: #005983;
-      }
-    }
-
-    &.gmail {
-      background-color: #D14836;
-
-      &:hover {
-        background-color: #B23121;
-      }
-    }
-  }
-}
-
-/* Buttons Layout Based on Screenshot */
-.intro-buttons {
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-
-  .contact-btn,
-  .download-cv-btn {
-    padding: 12px 25px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    gap: 12px;
+    font-size: .78rem;
+    line-height: 1.4;
+    font-weight: 620;
     text-transform: uppercase;
+    letter-spacing: .115em;
+    color: var(--blue);
+    &::before { content: ''; width: 28px; height: 2px; background: currentColor; }
+  }
+  h1 {
+    margin: 20px 0 23px -.055em;
+    font-size: clamp(4.2rem, 7.3vw, 6.25rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -.062em;
+    span { color: var(--blue); }
+  }
+  p { font-size: clamp(1.03rem, 1.43vw, 1.22rem); line-height: 1.64; max-width: 465px; letter-spacing: -.021em; }
+}
+.actions { display: flex; align-items: center; margin-top: 32px; gap: 4px; }
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #225af5;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 560;
+  font-size: .935rem;
+  margin-right: 15px;
+  &:hover { background: #1744c7; color: white; }
+}
+.pathfinder {
+  width: 105%;
+  color: var(--blue);
+  justify-self: center;
+  .scene { display: block; width: 100%; }
+  .trace { stroke-dasharray: 1; animation: plot 1.15s cubic-bezier(.27,.68,.42,1) both; }
+  figcaption, figcaption > span, button { display: flex; align-items: center; }
+  figcaption { justify-content: center; gap: 28px; margin-top: -8px; color: var(--text); font-size: .825rem; font-weight: 510; }
+  figcaption > span, button { gap: 8px; }
+  figcaption svg { color: var(--blue); font-size: 17px; }
+  .steps { color: var(--subtle); font-variant-numeric: tabular-nums; font-weight: 410; }
+  .steps::before { content: '·'; margin-right: 8px; }
+  button {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 8px;
+    svg { color: inherit; font-size: 15px; }
+    &:hover { background: var(--wash); color: var(--blue); }
   }
 }
-
-@media (max-width: 768px) {
-  #about {
-    align-items: center;
-    text-align: center;
-  }
-
-  #about h1 {
-    font-size: 2.5rem;
-    text-align: center;
-  }
-
-  .intro-text {
-    font-size: 1.1rem;
-  }
-
-  .intro-buttons {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .social-links {
-    justify-content: center; /* Center social links */
-  }
+@keyframes plot { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 980px) {
+  .intro h1 { font-size: 6.9vw; }
+  .actions { gap: 1px; }
+  .primary { padding-inline: 14px; gap: 9px; margin-right: 9px; }
+  .pathfinder figcaption { margin-top: 0; gap: 14px; }
+}
+@media (max-width: 800px) {
+  #about { grid-template-columns: minmax(0, 1fr); padding: 54px 0 40px; gap: 28px; }
+  .intro { padding: 0; }
+  .intro h1 { font-size: clamp(3.5rem, 14vw, 5rem); margin-block: 14px 19px; }
+  .intro p { max-width: 560px; }
+  .actions { margin-top: 23px; }
+  .pathfinder { width: 108%; max-width: 510px; }
+  .pathfinder figcaption { font-size: .78rem; gap: 18px; }
+  .pathfinder button { min-height: 42px; }
+}
+@media (max-width: 370px) {
+  .actions .icon { width: 36px; }
+  .primary { font-size: .82rem; padding-inline: 11px; margin-right: 4px; }
+  .pathfinder .steps { display: none; }
 }

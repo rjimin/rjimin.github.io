@@ -1,54 +1,24 @@
-import React from "react";
-import { Introduction as introData } from "../../data";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import "./Introduction.scss";
+import { LuArrowDown, LuMail } from 'react-icons/lu';
+import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { profile } from '../../data';
+import Pathfinder from './Pathfinder';
+import './Introduction.scss';
 
-function Introduction() {
-    const handleDownload = () => {
-        const link = document.createElement("a");
-        link.href = "./Jimin_Ryu_CV.pdf";
-        link.download = "Jimin_Ryu_CV.pdf";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
-
-    return (
-        <section id="about" className="fade-in">
-            <h1>
-                <span className="hello">Hello, I'm</span>
-                <br/>
-                <span className="name">{introData.username}</span>
-            </h1>
-            <p className="intro-text">{introData.subTitle}</p>
-
-            {/* Social Media Links */}
-            <div className="social-links">
-                <a href="https://github.com/rjimin" className="social-btn github" target="_blank"
-                   rel="noopener noreferrer">
-                    <FontAwesomeIcon icon={faGithub}/>
-                </a>
-                <a href="https://www.linkedin.com/in/jimin-ryu/" className="social-btn linkedin" target="_blank"
-                   rel="noopener noreferrer">
-                    <FontAwesomeIcon icon={faLinkedinIn}/>
-                </a>
-                <a href="mailto:jiminaryu@gmail.com" className="social-btn gmail">
-                    <FontAwesomeIcon icon={faEnvelope}/>
-                </a>
-            </div>
-
-            {/* Buttons */}
-            <div className="intro-buttons">
-                {/*<button className="contact-btn">CONTACT ME</button>*/}
-                <button className="download-cv-btn" onClick={handleDownload}>
-                    <FontAwesomeIcon icon={faDownload} className="icon"/> Download CV
-                </button>
-            </div>
-        </section>
-    );
+export default function Introduction() {
+  return (
+    <section id="about" aria-label="About">
+      <div className="intro">
+        <div className="eyebrow">Software engineer</div>
+        <h1>Jimin Ryu<span>.</span></h1>
+        <p>I build C++ software at <strong>Ericsson</strong>. I’m interested in how robots can use world models to revise a plan when an object moves differently than predicted.</p>
+        <div className="actions">
+          <a className="primary" href="#research">Explore research <LuArrowDown size={18} /></a>
+          <a href={profile.github} className="icon" aria-label="GitHub"><FaGithub /></a>
+          <a href={profile.linkedin} className="icon" aria-label="LinkedIn"><FaLinkedin /></a>
+          <a href={'mailto:' + profile.email} className="icon" aria-label="Email Jimin Ryu"><LuMail /></a>
+        </div>
+      </div>
+      <Pathfinder />
+    </section>
+  );
 }
-
-export default Introduction;

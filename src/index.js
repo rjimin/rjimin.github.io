@@ -1,18 +1,8 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import "./index.css";
-import App from "./App";
-import reportWebVitals from "./reportWebVitals";
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/inter';
+import App from './App';
 
-// Import FontAwesome globally
-// import "@fortawesome/fontawesome-free/css/all.min.css";
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode><App /></React.StrictMode>
 );
-
-// Log performance metrics if needed
-reportWebVitals();

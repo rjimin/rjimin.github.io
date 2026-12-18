@@ -1,25 +1,16 @@
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPhone, faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { contact } from "../../data"; // ✅ Import Contact data
-import "./Contact.scss";
+import { LuArrowUp, LuArrowUpRight } from 'react-icons/lu';
+import { profile } from '../../data';
 
-function Contact() {
-    return (
-        <section id="contact" className="fade-in">
-            <h2>Contact Me</h2>
-            <div className="contact-info">
-                <p>
-                    <FontAwesomeIcon icon={faPhone} />{" "}
-                    <a href={`tel:${contact.number}`}>{contact.number}</a> {/* ✅ Clickable Phone Number */}
-                </p>
-                <p>
-                    <FontAwesomeIcon icon={faEnvelope} />{" "}
-                    <a href={`mailto:${contact.email_address}`}>{contact.email_address}</a> {/* ✅ Clickable Email */}
-                </p>
-            </div>
-        </section>
-    );
+export default function Contact() {
+  return (
+    <section id="contact">
+      <h2>Contact</h2>
+      <div className="contact-row">
+        <a className="email" href={'mailto:' + profile.email}>{profile.email}<LuArrowUpRight /></a>
+        <a href={profile.github}>GitHub <LuArrowUpRight /></a>
+        <a href={profile.linkedin}>LinkedIn <LuArrowUpRight /></a>
+        <a href="#about" aria-label="Back to top" className="icon"><LuArrowUp /></a>
+      </div>
+    </section>
+  );
 }
-
-export default Contact;
