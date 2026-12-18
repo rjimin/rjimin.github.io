@@ -5,7 +5,7 @@ export const profile = {
   cv: '/Jimin_Ryu_CV.pdf',
 };
 
-export const sections = ['About', 'Research', 'Experience', 'Projects', 'Contact'];
+export const sections = ['About', 'Research', 'Experience', 'Projects'];
 
 export const roles = [
   {

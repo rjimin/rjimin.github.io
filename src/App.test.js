@@ -28,6 +28,14 @@ describe('portfolio', () => {
     });
   });
 
+  test('offers contact links once, in the introduction', () => {
+    expect(document.querySelector('#contact, a[href="#contact"]')).toBeNull();
+    for (const selector of ['a[href^="mailto:"]', 'a[aria-label="LinkedIn"]', 'a[aria-label="GitHub"]']) {
+      expect(document.querySelectorAll(selector)).toHaveLength(1);
+      expect(document.querySelector('#about ' + selector)).not.toBeNull();
+    }
+  });
+
   test('keeps academic outreach separate from the three main roles', () => {
     const experience = document.querySelector('#experience');
     expect(Array.from(experience.querySelectorAll('h3'), el => el.textContent)).toEqual([

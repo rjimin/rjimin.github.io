@@ -25,9 +25,12 @@ export default function Navbar() {
   useEffect(() => {
     const targets = sections.map(name => document.getElementById(name.toLowerCase()));
     function highlight() {
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = targets.filter(el => el.getBoundingClientRect().top <= header.current.offsetHeight + 55);
-      setActive(atEnd ? 'contact' : current.pop()?.id || 'about');
+      const marker = header.current.offsetHeight + 55;
+      const current = targets.find(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= marker && rect.bottom > marker;
+      });
+      setActive(current?.id);
     }
     highlight();
     window.addEventListener('scroll', highlight, { passive: true });

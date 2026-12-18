@@ -7,7 +7,6 @@ import Experience, { AcademicOutreach } from './pages/experience/Experience';
 import Projects from './pages/projects/Projects';
 import Education from './pages/education/Education';
 import Skills from './pages/skills/Skills';
-import Contact from './pages/contact/Contact';
 import './App.scss';
 
 export default function App() {
@@ -31,7 +30,6 @@ export default function App() {
           <Skills />
         </div>
         <AcademicOutreach />
-        <Contact />
       </main>
     </>
   );
