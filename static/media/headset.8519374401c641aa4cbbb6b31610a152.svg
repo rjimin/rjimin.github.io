@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 265" fill="none">
+  <defs>
+    <linearGradient id="shell" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#eff4ff"/><stop offset="1" stop-color="#c3d6ff"/>
+    </linearGradient>
+    <linearGradient id="strap" x2=".75" y2=".75">
+      <stop stop-color="#abc4ff"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#a1bdfa"/>
+    </linearGradient>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r=".85" fill="#92b1ff"/>
+    </pattern>
+    <path id="wave" d="M-15 2H9l5-6 6 10 5-25 6 42 7-35 5 19 6-7h12l6-11 6 26 6-47 6 67 6-47 6 17 4-5h28"/>
+    <path id="sensor" fill="#2a59bf" d="M0 0c1-12 15-12 15 0v23c0 12-14 12-15 0Z"/>
+  </defs>
+  <path fill="url(#grid)" opacity=".55" d="M0 0h440v265H0z"/>
+  <g stroke="#618bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#wave" transform="translate(0 143)"/>
+    <use href="#wave" transform="translate(316 143)"/>
+    <ellipse cx="220" cy="141" rx="155" ry="97" opacity=".35" stroke-dasharray="3 6"/>
+    <ellipse cx="220" cy="143" rx="126" ry="83" opacity=".25"/>
+  </g>
+  <ellipse cx="213" cy="224" rx="86" ry="7" fill="#7fa2f2" opacity=".16"/>
+  <g stroke="#254c9a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#strap)" d="M114 130q-8-49 53-70 80-26 147 10 25 14 15 62l-14 13q5-34-17-42-88-27-155 14l-7 16Z"/>
+    <path d="M132 106q28-31 92-32 103-2 93 63M291 62l2 23" stroke-width="1.1"/>
+    <path fill="url(#shell)" d="M147 112q11-48 58-69 25-10 52 7-70 30-66 70Z"/>
+    <path d="M153 102q10-36 54-57" stroke-width="1"/>
+    <path fill="#97b7fa" d="M129 134q32-55 120-42 54 8 44 73l-32 36-75-44Z"/>
+    <path fill="url(#strap)" d="M264 116q29 16 60-27 15-16 15 12l-4 30q-1 9-10 17-32 30-57 20Z"/>
+    <path fill="#e6efff" d="M263 128q39 6 68-38l5 3q-17 42-71 56Z"/>
+    <path fill="url(#strap)" d="M111 112q48-27 110-17 53 6 60 28l4 35q2 21-10 33-25 23-73 20l-72-42Z"/>
+    <path fill="url(#shell)" d="M102 132q-1-18 16-23 54-17 119 3 25 7 26 30l1 38q-2 33-24 34l-33-3q-9-1-16-11-9-13-19-7-8 7-16 5l-38-12q-20-6-18-24Z"/>
+    <path d="M111 121q28-18 94-6m60 10 4 51q1 18-8 26m13-83 5 43m-177 0q-2 16 19 20l35 12" stroke-width="1"/>
+    <g transform="rotate(5 180 150)">
+      <use href="#sensor" x="124" y="131"/><use href="#sensor" x="174" y="132"/><use href="#sensor" x="227" y="136"/>
+      <g stroke="#bfd6ff" fill="#143479" stroke-width="1.1">
+        <circle cx="131.5" cy="133" r="4"/><circle cx="131.5" cy="151" r="3"/>
+        <circle cx="181.5" cy="143" r="4"/><circle cx="234.5" cy="138" r="4"/><circle cx="234.5" cy="156" r="3"/>
+      </g>
+    </g>
+    <path d="M296 156q11-4 19-14" stroke-width="3"/>
+  </g>
+</svg>

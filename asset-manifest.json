@@ -1,31 +1,25 @@
 {
   "files": {
-    "main.css": "/static/css/main.57458c63.css",
-    "main.js": "/static/js/main.69f15607.js",
-    "static/js/488.9561f9b8.chunk.js": "/static/js/488.9561f9b8.chunk.js",
-    "static/media/fps.mp4": "/static/media/fps.0443b50455a181e3f398.mp4",
-    "static/media/cg.gif": "/static/media/cg.e8c49344d6ad66cbfe79.gif",
-    "static/media/scotlandyard.png": "/static/media/scotlandyard.f4caa80e718a5258c969.png",
-    "static/media/haunted.gif": "/static/media/haunted.a29cfd92bb6a05153739.gif",
-    "static/media/81056_mesh.png": "/static/media/81056_mesh.ca86c12346a52e259444.png",
-    "static/media/gameoflife.png": "/static/media/gameoflife.076305ab236d44b786ba.png",
-    "static/media/moodtracker.gif": "/static/media/moodtracker.0d13ebb7612ea1b91aad.gif",
-    "static/media/dassault.png": "/static/media/dassault.974fe96a537bfff676da.png",
-    "static/media/hyusimpleLogo.png": "/static/media/hyusimpleLogo.b256631b11dcc2c855a7.png",
+    "main.css": "/static/css/main.0320ba67.css",
+    "main.js": "/static/js/main.ddc782ab.js",
+    "static/media/inter-latin-ext-wght-normal.woff2": "/static/media/inter-latin-ext-wght-normal.258f79f4fbf471a524fb.woff2",
     "static/media/ibm.png": "/static/media/ibm.17ef13cfb2b1c04bae39.png",
-    "static/media/uobLogo.png": "/static/media/uobLogo.04de7165068a2c265f5f.png",
-    "static/media/TheraGoLogo.png": "/static/media/TheraGoLogo.a5ce142ea0a85ed8e34b.png",
-    "static/media/ktcLogo.png": "/static/media/ktcLogo.100faf1e41572f594b8a.png",
-    "static/media/krriLogo.png": "/static/media/krriLogo.93e3cf9e228937758158.png",
-    "static/media/contaminatedworld.png": "/static/media/contaminatedworld.52467e43a6781dd60eb1.png",
-    "static/media/globalresearchLogo.png": "/static/media/globalresearchLogo.c56ea0f236eb72fb1df8.png",
+    "static/media/scene-84052-astar.png": "/static/media/scene-84052-astar.d31db7bed9e94ff91a1e.png",
+    "static/media/scene-84052-few.png": "/static/media/scene-84052-few.8ba9539da3ae1d842c3b.png",
+    "static/media/inter-latin-wght-normal.woff2": "/static/media/inter-latin-wght-normal.588fc5440b797bac0df0.woff2",
+    "static/media/scene-84052-zero.png": "/static/media/scene-84052-zero.49d1f8eb6f4b4019d142.png",
+    "static/media/inter-cyrillic-ext-wght-normal.woff2": "/static/media/inter-cyrillic-ext-wght-normal.83ba61797c53383415c1.woff2",
+    "static/media/inter-greek-wght-normal.woff2": "/static/media/inter-greek-wght-normal.5c90d4794d77219c5950.woff2",
+    "static/media/inter-cyrillic-wght-normal.woff2": "/static/media/inter-cyrillic-wght-normal.f96512885e21a223be46.woff2",
+    "static/media/inter-greek-ext-wght-normal.woff2": "/static/media/inter-greek-ext-wght-normal.19b8b87a1c776e336fb1.woff2",
+    "static/media/inter-vietnamese-wght-normal.woff2": "/static/media/inter-vietnamese-wght-normal.2354e0bcde9948296c9b.woff2",
+    "static/media/headset.svg": "/static/media/headset.8519374401c641aa4cbbb6b31610a152.svg",
     "index.html": "/index.html",
-    "main.57458c63.css.map": "/static/css/main.57458c63.css.map",
-    "main.69f15607.js.map": "/static/js/main.69f15607.js.map",
-    "488.9561f9b8.chunk.js.map": "/static/js/488.9561f9b8.chunk.js.map"
+    "main.0320ba67.css.map": "/static/css/main.0320ba67.css.map",
+    "main.ddc782ab.js.map": "/static/js/main.ddc782ab.js.map"
   },
   "entrypoints": [
-    "static/css/main.57458c63.css",
-    "static/js/main.69f15607.js"
+    "static/css/main.0320ba67.css",
+    "static/js/main.ddc782ab.js"
   ]
 }
