@@ -28,6 +28,16 @@ describe('portfolio', () => {
     });
   });
 
+  test('keeps academic outreach separate from the three main roles', () => {
+    const experience = document.querySelector('#experience');
+    expect(Array.from(experience.querySelectorAll('h3'), el => el.textContent)).toEqual([
+      'Ericsson', 'Dassault Systèmes', 'Hanyang University',
+    ]);
+    expect(experience.querySelector('details')).toBeNull();
+    expect(document.querySelector('#outreach h2').textContent).toBe('Academic Outreach');
+    expect(document.querySelector('#outreach h3').textContent).toBe('Royal Academy of Engineering');
+  });
+
   test('closes the mobile menu after a navigation choice', () => {
     const button = document.querySelector('[aria-controls="navigation"]');
     act(() => button.click());

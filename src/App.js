@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import Navbar from './components/navbar/Navbar';
 import Introduction from './pages/introduction/Introduction';
 import Research from './pages/research/Research';
-import Experience from './pages/experience/Experience';
+import Experience, { AcademicOutreach } from './pages/experience/Experience';
 import Projects from './pages/projects/Projects';
 import Education from './pages/education/Education';
 import Skills from './pages/skills/Skills';
@@ -30,6 +30,7 @@ export default function App() {
           <Education />
           <Skills />
         </div>
+        <AcademicOutreach />
         <Contact />
       </main>
     </>

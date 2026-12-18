@@ -28,12 +28,12 @@ export const roles = [
   },
 ];
 
-export const earlierRoles = [
-  ['Project Co-Creator', 'Royal Academy of Engineering', '2023–2024'],
-  ['UX Research Assistant', 'Global Research', '2023'],
-  ['Database Assistant', 'Testing Certification Institute', '2022'],
-  ['Project Assistant', 'Railroad Research Institute', '2020'],
-];
+export const outreach = {
+  company: 'Royal Academy of Engineering',
+  title: 'Project Co-Creator · Ca-Pow!',
+  dates: 'Oct 2023 – Mar 2024',
+  text: 'I co-designed workshops for students facing barriers to higher education and trained mentors to support students from underrepresented backgrounds.',
+};
 
 export const projects = [
   {

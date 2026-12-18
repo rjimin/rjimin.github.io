@@ -1,16 +1,6 @@
 main > section:not(#about), .background { padding-top: 46px; border-top: 1px solid var(--line); }
 #research { padding-bottom: 36px; }
-#experience {
-  padding-bottom: 50px;
-  details { margin: 0; border-top: 1px solid var(--line); }
-}
-.earlier {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  color: var(--text);
-  li { margin-top: 9px; }
-}
+#experience, #outreach { padding-bottom: 34px; }
 .role {
   padding: 31px 0;
   h3 { font-size: 1.23rem; margin-bottom: 5px; }
