@@ -65,6 +65,28 @@ describe('portfolio', () => {
     expect(localStorage.getItem('darkMode')).toBe('false');
   });
 
+  test('shows both prompt conditions and the matching dissertation figures', () => {
+    const values = Array.from(document.querySelectorAll('.results td'), cell => cell.textContent);
+    expect(values).toEqual(['0 / 39', '0 / 39', '12 / 39', '10 / 39']);
+    expect(document.querySelectorAll('.comparison img')).toHaveLength(3);
+    expect(document.querySelector('.comparison a').hash).toBe('#page=47');
+  });
+
+  test('blocks, replans and resets the same trip', () => {
+    const points = selector => document.querySelector(selector)?.getAttribute('points');
+    const action = document.querySelector('.route-action');
+    const original = points('.trace');
+    act(() => action.click());
+    expect(points('.trace')).toBeUndefined();
+    expect(points('.previous')).toBe(original);
+    act(() => action.click());
+    expect(points('.trace')).not.toBe(original);
+    expect(points('.previous')).toBe(original);
+    act(() => action.click());
+    expect(points('.trace')).toBe(original);
+    expect(points('.previous')).toBeUndefined();
+  });
+
   test('a new route changes the rendered path', () => {
     const points = () => document.querySelector('.trace').getAttribute('points');
     const before = points();
@@ -73,14 +95,22 @@ describe('portfolio', () => {
   });
 });
 
-test.each(routes)('a path from %j to %j stays on the board and avoids obstacles', (start, goal) => {
-  const path = findPath(start, goal);
-  expect(path[0]).toEqual(start);
-  expect(path[path.length - 1]).toEqual(goal);
-  expect(path.every(walkable)).toBe(true);
-  path.slice(1).forEach(([x, y], i) => {
-    expect(Math.abs(x - path[i][0]) + Math.abs(y - path[i][1])).toBe(1);
-  });
+test.each(routes)('replans from $start to $goal after a cube moves', ({ start, goal, from, to }) => {
+  expect(walkable(from)).toBe(true);
+  expect(walkable(to)).toBe(true);
+  const original = findPath(start, goal, from);
+  expect(original).toContainEqual(to);
+  expect(original).not.toContainEqual(from);
+  const detour = findPath(start, goal, to);
+  expect(detour).not.toContainEqual(to);
+  for (const path of [original, detour]) {
+    expect(path[0]).toEqual(start);
+    expect(path[path.length - 1]).toEqual(goal);
+    expect(path.every(walkable)).toBe(true);
+    path.slice(1).forEach(([x, y], i) => {
+      expect(Math.abs(x - path[i][0]) + Math.abs(y - path[i][1])).toBe(1);
+    });
+  }
 });
 
 test('A* rejects blocked goals and takes a shortest available detour', () => {

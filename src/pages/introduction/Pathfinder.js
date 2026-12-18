@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LuRoute, LuShuffle } from 'react-icons/lu';
+import { LuBox, LuRotateCcw, LuRoute, LuShuffle } from 'react-icons/lu';
 import { blocks, findPath, routes } from './planner';
 
 // Isometric projection of the same cells used by the planner.
@@ -28,12 +28,11 @@ function Block({ block }) {
   );
 }
 
-function Route({ path, points }) {
-  const [sx, sy] = project(path[0]);
-  const [gx, gy] = project(path[path.length - 1]);
+function Markers({ start, goal }) {
+  const [sx, sy] = project(start);
+  const [gx, gy] = project(goal);
   return (
     <>
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.8" strokeDasharray="3 4" />
       <g transform={'translate(' + sx + ' ' + sy + ')'}>
         <ellipse rx="27" ry="15" fill="currentColor" opacity=".1" />
         <ellipse rx="17" ry="10" fill="var(--paper)" stroke="currentColor" strokeWidth="3" />
@@ -52,13 +51,43 @@ function Route({ path, points }) {
 
 const sortedBlocks = [...blocks].sort(([x, y], [u, v]) => x + y - u - v);
 
+const projectPath = path => path.map(point => project(point).join(',')).join(' ');
+
+function Obstacle({ cell }) {
+  const [x, y] = project(cell);
+  return (
+    <g className="obstacle" style={{ transform: 'translate(' + x + 'px,' + y + 'px)' }}
+      stroke="#a8400b" strokeWidth="1.2" strokeLinejoin="round">
+      <path d="M-19 -19L0 -8V11L-19 0Z" fill="#ff994c" />
+      <path d="M19 -19L0 -8V11L19 0Z" fill="#e16121" />
+      <path d="M0 -30L19 -19L0 -8L-19 -19Z" fill="#ffca80" />
+    </g>
+  );
+}
+
 export default function Pathfinder() {
   const [index, setIndex] = useState(0);
-  const path = findPath(...routes[index]);
-  const points = path.map(p => project(p).join(',')).join(' ');
+  const [phase, setPhase] = useState('ready');
+  const { start, goal, from, to } = routes[index];
+  const original = findPath(start, goal, from);
+  const moved = phase !== 'ready';
+  const blocked = phase === 'blocked';
+  const path = phase === 'replanned' ? findPath(start, goal, to) : original;
+  const points = projectPath(path);
+  const steps = original.length - 1;
+  const status = blocked ? 'Path blocked' : moved ? steps + ' to ' + (path.length - 1) + ' steps' : steps + ' steps';
+  const actions = {
+    ready: [LuBox, 'Move obstacle', 'blocked'],
+    blocked: [LuRoute, 'Replan', 'replanned'],
+    replanned: [LuRotateCcw, 'Reset', 'ready'],
+  };
+  const [Icon, label, next] = actions[phase];
   return (
     <figure className="pathfinder">
-      <svg className="scene" viewBox="0 0 640 408" role="img" aria-label="A blue route weaving between blocks on an isometric grid">
+      <svg className="scene" viewBox="0 0 640 408" role="img"
+        aria-label={blocked ? 'The orange cube blocks the dashed route.' : moved
+          ? 'A blue detour avoids the orange cube. The dashed line shows the original route.'
+          : 'A blue A* path between buildings. Move the orange cube to block the route.'}>
         <defs>
           <pattern id="grid" width="42" height="24" y="16" patternUnits="userSpaceOnUse" x="5">
             <path d="M-1-.57 43 24.57M-1 24.57 43-.57" stroke="var(--grid)" strokeWidth="1" />
@@ -85,19 +114,35 @@ export default function Pathfinder() {
               points={[[x, y], [x + w, y], [x + w, y + d], [x, y + d]].map(([i, j]) => project([i - 0.5, j - 0.5]).join(',')).join(' ')} />
           ))}
         </g>
-        <polyline key={index} className="trace" pathLength="1" points={points}
-          fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />
+        {moved && <polyline className="previous" points={projectPath(original)} fill="none"
+          stroke="var(--subtle)" strokeWidth="4" strokeDasharray="6 8" strokeLinecap="round" />}
+        {!blocked && <polyline key={index} className="trace" pathLength="1" points={points}
+          fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />}
         {sortedBlocks.map(block => <Block key={block.join()} block={block} />)}
-        <Route path={path} points={points} />
+        {/* Keep the hidden sections visible as faint lines behind the buildings. */}
+        {moved && <polyline points={projectPath(original)} fill="none" stroke="var(--subtle)"
+          strokeWidth="2" strokeDasharray="6 8" />}
+        {!blocked && <polyline points={points} fill="none" stroke="currentColor"
+          strokeWidth="2.4" strokeLinejoin="round" opacity=".78" />}
+        <Obstacle key={'cube-' + index} cell={moved ? to : from} />
+        <Markers start={start} goal={goal} />
       </svg>
       <figcaption>
         <span aria-live="polite" aria-atomic="true">
           <LuRoute aria-hidden="true" /> A* pathfinding
-          <span className="steps"><span className="sr-only">Route {index + 1}, </span>{path.length - 1} steps</span>
+          <span className="steps"><span className="sr-only">Route {index + 1}, </span>{status}</span>
         </span>
-        <button type="button" onClick={() => setIndex((index + 1) % routes.length)}>
-          <LuShuffle aria-hidden="true" />New route
-        </button>
+        <div className="route-controls">
+          <button type="button" onClick={() => {
+            setIndex((index + 1) % routes.length);
+            setPhase('ready');
+          }}>
+            <LuShuffle aria-hidden="true" />New route
+          </button>
+          <button type="button" className="route-action" onClick={() => setPhase(next)}>
+            <Icon aria-hidden="true" />{label}
+          </button>
+        </div>
       </figcaption>
     </figure>
   );

@@ -1,6 +1,9 @@
-import { useRef } from 'react';
-import { LuArrowUpRight, LuCirclePlay, LuX } from 'react-icons/lu';
+import { useRef, useState } from 'react';
+import { LuArrowUpRight, LuCirclePlay, LuColumns3, LuX } from 'react-icons/lu';
 import headset from './headset.svg';
+import baseline from './scene-84052-astar.png';
+import zeroShot from './scene-84052-zero.png';
+import fewShot from './scene-84052-few.png';
 import './Research.scss';
 
 function Demo() {
@@ -24,19 +27,83 @@ function Demo() {
   );
 }
 
+// Dissertation §§4.3–4.5. Each condition uses the same 39 navigation tasks.
+const results = [
+  { input: 'Floor plan image', zero: 0, few: 0 },
+  { input: 'Object geometry', zero: 12, few: 10 },
+];
+
 function Results() {
   return (
-    <figure className="art results" aria-label="GPT-4o zero-shot results">
-      <figcaption>Valid paths <span>Zero-shot</span></figcaption>
-      {[['Floor plan image', 0], ['Object geometry', 12]].map(([label, count]) => (
-        <div key={label}>
-          <div className="metric">{label}<strong>{count} / 39</strong></div>
-          <div className="trials" aria-hidden="true">
-            {Array.from({ length: 39 }, (_, i) => <i className={i < count ? 'valid' : ''} key={i} />)}
-          </div>
-        </div>
-      ))}
+    <figure className="art results">
+      <table>
+        <caption>Valid paths <span>GPT-4o</span></caption>
+        <thead>
+          <tr><th scope="col">Input</th><th scope="col">Zero-shot</th><th scope="col">Few-shot</th></tr>
+        </thead>
+        <tbody>
+          {results.map(({ input, zero, few }) => (
+            <tr key={input}>
+              <th scope="row">{input}</th>
+              {[zero, few].map((count, i) => (
+                <td key={i}>
+                  <strong>{count}</strong> / 39
+                  <span className="bar" aria-hidden="true"><i style={{ width: count / 39 * 100 + '%' }} /></span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </figure>
+  );
+}
+
+// Original plots from Appendix C, figures C.9–C.11, with object geometry as input.
+const plots = [
+  { label: 'A*', image: baseline, alt: 'A* takes a diagonal path from 19 to 33, clear of object 18.' },
+  { label: 'Zero-shot', image: zeroShot, alt: 'The zero-shot route from 19 to 33 crosses object 18.' },
+  { label: 'Few-shot', image: fewShot, alt: 'The few-shot route also crosses object 18 before turning toward 33.' },
+];
+
+function Comparison() {
+  const dialog = useRef(null);
+  const [selected, setSelected] = useState(null);
+  return (
+    <>
+      <button className="text-link" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        <LuColumns3 aria-hidden="true" />View comparison
+      </button>
+      <dialog ref={dialog} className="comparison" aria-labelledby="comparison-title" onClose={() => setSelected(null)}>
+        <div className="demo-header">
+          <span id="comparison-title">Path comparison · Scene 84052</span>
+          <button className="icon" type="button" aria-label="Close comparison" onClick={() => dialog.current.close()}>
+            <LuX aria-hidden="true" />
+          </button>
+        </div>
+        <p>Follow the dark green route from 19 to 33. A* avoids object 18. Both GPT-4o routes pass through it, even with explicit object geometry.</p>
+        <div className="plot-options" role="group" aria-label="Select a path plot">
+          {plots.map(({ label }, i) => (
+            <button type="button" key={label} aria-pressed={(selected ?? 0) === i}
+              onClick={() => setSelected(i)}>{label}</button>
+          ))}
+        </div>
+        <div className={selected === null ? 'plots' : 'plots enlarged'}>
+          {plots.map(({ label, image, alt }, i) => (
+            <figure key={label} className={(selected ?? 0) === i ? 'selected' : ''}>
+              <figcaption>{label}</figcaption>
+              <img src={image} alt={alt} width="545" height="836" loading="lazy" />
+              <button type="button" aria-label={selected === null ? 'Enlarge ' + label : 'Show all plots'}
+                onClick={() => setSelected(selected === null ? i : null)} />
+            </figure>
+          ))}
+        </div>
+        <div className="plot-source">
+          <span>Appendix C · Figures C.9–C.11</span>
+          <a className="text-link" href="/bridging_the_gap.pdf#page=47">Open in dissertation <LuArrowUpRight /></a>
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -62,9 +129,10 @@ export default function Research() {
         <div>
           <div className="kicker"><span>University of Bristol</span>Dissertation · 2025</div>
           <h3>Indoor path planning with GPT-4o and A*</h3>
-          <p>Can a model plan a route from a floor plan alone? I built an A* baseline and tested GPT-4o on 39 tasks across four scenes. Without examples, it found 12 valid paths given explicit object geometry and none given floor plan images alone.</p>
+          <p>I compared GPT-4o with A* on 39 tasks across four indoor scenes. GPT-4o found valid paths only when given explicit object geometry. With examples, GPT-4o left fewer responses unfinished, yet the number of collision-free paths to the goal fell from 12 to 10.</p>
           <div className="links">
             <a className="text-link" href="/bridging_the_gap.pdf">Read dissertation <LuArrowUpRight /></a>
+            <Comparison />
           </div>
         </div>
       </article>

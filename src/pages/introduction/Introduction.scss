@@ -48,9 +48,13 @@
   color: var(--blue);
   justify-self: center;
   .scene { display: block; width: 100%; }
+  .obstacle { transition: transform .32s ease; }
   .trace { stroke-dasharray: 1; animation: plot 1.15s cubic-bezier(.27,.68,.42,1) both; }
-  figcaption, figcaption > span, button { display: flex; align-items: center; }
-  figcaption { justify-content: center; gap: 28px; margin-top: -8px; color: var(--text); font-size: .825rem; font-weight: 510; }
+  figcaption, figcaption > span, .route-controls, button { display: flex; align-items: center; }
+  figcaption { flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin-top: -8px; color: var(--text); font-size: .825rem; font-weight: 510; }
+  .route-controls { gap: 8px; }
+  .route-action { min-width: 146px; justify-content: center; color: var(--blue); background: var(--wash); border-color: var(--tint); }
+  .route-action:hover { border-color: var(--blue); }
   figcaption > span, button { gap: 8px; }
   figcaption svg { color: var(--blue); font-size: 17px; }
   .steps { color: var(--subtle); font-variant-numeric: tabular-nums; font-weight: 410; }
@@ -65,6 +69,9 @@
   }
 }
 @keyframes plot { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 1100px) {
+  .pathfinder figcaption { flex-direction: column; }
+}
 @media (max-width: 980px) {
   .intro h1 { font-size: 6.9vw; }
   .actions { gap: 1px; }
@@ -78,11 +85,11 @@
   .intro p { max-width: 560px; }
   .actions { margin-top: 23px; }
   .pathfinder { width: 108%; max-width: 510px; }
-  .pathfinder figcaption { font-size: .78rem; gap: 18px; }
+  .pathfinder figcaption { font-size: .78rem; gap: 10px; }
   .pathfinder button { min-height: 42px; }
 }
 @media (max-width: 370px) {
   .actions .icon { width: 36px; }
   .primary { font-size: .82rem; padding-inline: 11px; margin-right: 4px; }
-  .pathfinder .steps { display: none; }
+  .pathfinder button { padding-inline: 9px; }
 }
