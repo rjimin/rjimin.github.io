@@ -52,6 +52,9 @@ describe('portfolio', () => {
     act(() => document.querySelector('.theme').click());
     expect(localStorage.getItem('darkMode')).toBe('true');
     expect(document.documentElement.dataset.theme).toBe('dark');
+    act(() => document.querySelector('.theme').click());
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(localStorage.getItem('darkMode')).toBe('false');
   });
 
   test('a new route changes the rendered path', () => {

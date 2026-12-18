@@ -11,7 +11,9 @@ export default function Navbar() {
 
   function toggleTheme() {
     const root = document.documentElement;
-    const dark = getComputedStyle(root).colorScheme !== 'dark';
+    const current = root.dataset.theme;
+    const isDark = current ? current === 'dark' : window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const dark = !isDark;
     root.dataset.theme = dark ? 'dark' : 'light';
     try {
       localStorage.setItem('darkMode', String(dark));
